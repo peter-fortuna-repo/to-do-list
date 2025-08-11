@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_06_194544) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_11_145102) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -58,6 +58,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_06_194544) do
     t.integer "creator_id"
     t.boolean "private", default: false
     t.string "time_of_day", default: "07:00"
+    t.string "weather"
   end
 
   create_table "tasks", force: :cascade do |t|

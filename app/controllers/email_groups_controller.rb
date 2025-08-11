@@ -72,7 +72,7 @@ class EmailGroupsController < ApplicationController
 
     private
     def email_group_params
-        permitted = params.expect(email_group: %i[name creator_id body day_of_week time_of_day private])
+        permitted = params.expect(email_group: %i[name creator_id body day_of_week time_of_day private weather])
         permitted[:private] = ActiveModel::Type::Boolean.new.cast(permitted[:private])
         permitted
 

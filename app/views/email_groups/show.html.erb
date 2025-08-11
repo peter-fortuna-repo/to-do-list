@@ -28,11 +28,17 @@
                 <div class="d-flex align-items-center">
                     <%= f.label "Tasks", class: "form-label mb-0" %>
                     <%= f.check_box :to_dos, class: "form-check-input mt-0 ms-2 me-4" %>
-                    <%= f.label :weather, class: "form-label mb-0" %>
-                    <%= f.check_box :weather, class: "form-check-input mt-0 ms-2 me-4" %>
+                    <%= label_tag :show_weather, "Weather", class: "form-label mb-0 me-2" %>
+                    <%= check_box_tag :show_weather, "1", @email_group.weather.present?, class: "form-check-input mt-0 ms-2 me-4" %>
                     <%= f.label :finance, class: "form-label mb-0" %>
                     <%= f.check_box :finance, class: "form-check-input mt-0 ms-2 me-4" %>
+                    <%= f.label :calendar, class: "form-label mb-0" %>
+                    <%= f.check_box :calendar, class: "form-check-input mt-0 ms-2 me-4" %>
                 </div>
+            </div>
+            <div id="weather-field" style="<%= @email_group.weather.present? ? '' : 'display:none;' %>">
+                <%= f.label :weather, "Weather", class: "form-label mb-0 me-2" %>
+                <%= f.text_field :weather, class: "form-control", autocomplete: "off", placeholder: "Enter your city" %>
             </div>
             <div class="form-group row mb-4">
                 <%= f.label :body, class: "form-label" %>
@@ -60,36 +66,15 @@
     </div>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-        const form = document.getElementById("email-group-form");
-        let isDirty = false;
-
-        if (form) {
-            form.addEventListener("change", function() {
-            isDirty = true;
-            });
-
-            document.querySelectorAll("trix-editor").forEach(function(editor) {
-            editor.addEventListener("trix-change", function() {
-                isDirty = true;
-            });
-            });
-
-            // Handle <a> links with data-confirm
-            document.querySelectorAll('a[data-confirm]').forEach(function(link) {
-            link.addEventListener("click", function(e) {
-                if (isDirty && !confirm(link.dataset.confirm)) {
-                e.preventDefault();
-                }
-            });
-            });
-
-            // Handle <form> buttons with data-confirm
-            document.querySelectorAll('form button[data-confirm]').forEach(function(btn) {
-            btn.addEventListener("click", function(e) {
-                if (isDirty && !confirm(btn.dataset.confirm)) {
-                e.preventDefault();
-                }
-            });
+        const weatherCheckbox = document.getElementById("show_weather");
+        const weatherField = document.getElementById("weather-field");
+        if (weatherCheckbox && weatherField) {
+            weatherCheckbox.addEventListener("change", function() {
+            weatherField.style.display = this.checked ? "" : "none";
+            if (!this.checked) {
+                // Optionally clear the field if unchecked
+                weatherField.querySelector("input").value = "";
+            }
             });
         }
         });
