@@ -7,8 +7,6 @@ class TasksController < ApplicationController
     def create
         @task = Task.new(task_params)
         @task.completed = false
-        Rails.logger.debug "-------- @task.inspect -----------_______!!!!!!"
-        Rails.logger.debug @task.inspect
         if !@task.save
             flash[:notice] = @task.errors.full_messages
         end

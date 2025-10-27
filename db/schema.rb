@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_11_145102) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_29_190721) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -59,6 +59,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_11_145102) do
     t.boolean "private", default: false
     t.string "time_of_day", default: "07:00"
     t.string "weather"
+  end
+
+  create_table "newsletter_comments", force: :cascade do |t|
+    t.string "creator"
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "tasks", force: :cascade do |t|
